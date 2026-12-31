@@ -1,0 +1,67 @@
+{
+  "requestParameters": {"fromPlace": "ch:zurich-hb", "toPlace": "de-DELFI_de:08335:11307"},
+  "debugOutput": {},
+  "from": {"name": "Zürich HB", "lat": 47.3779, "lon": 8.5403},
+  "to": {"name": "Konstanz", "lat": 47.6595, "lon": 9.1756},
+  "direct": [],
+  "previousPageCursor": "prev",
+  "nextPageCursor": "next",
+  "itineraries": [
+    {
+      "id": "it-late", "duration": 6000, "startTime": "2026-11-15T09:10:00+01:00", "endTime": "2026-11-15T10:50:00+01:00", "transfers": 0,
+      "legs": [
+        {"mode": "REGIONAL_RAIL", "from": {"name": "Zürich HB", "track": "31", "scheduledTrack": "31"},
+         "to": {"name": "Konstanz", "track": "2", "scheduledTrack": "2"},
+         "duration": 6000, "startTime": "2026-11-15T09:10:00+01:00", "endTime": "2026-11-15T10:50:00+01:00",
+         "scheduledStartTime": "2026-11-15T09:10:00+01:00", "scheduledEndTime": "2026-11-15T10:50:00+01:00",
+         "realTime": false, "scheduled": true, "legGeometry": {"points": "", "precision": 6, "length": 0},
+         "headsign": "Konstanz", "displayName": "RE 3"}
+      ]
+    },
+    {
+      "id": "it-transfer", "duration": 5400, "startTime": "2026-11-15T08:40:00+01:00", "endTime": "2026-11-15T10:10:00+01:00", "transfers": 1,
+      "legs": [
+        {"mode": "WALK", "from": {"name": "START"}, "to": {"name": "Zürich HB"}, "duration": 120,
+         "startTime": "2026-11-15T08:38:00+01:00", "endTime": "2026-11-15T08:40:00+01:00",
+         "scheduledStartTime": "2026-11-15T08:38:00+01:00", "scheduledEndTime": "2026-11-15T08:40:00+01:00",
+         "realTime": false, "scheduled": true, "legGeometry": {"points": "", "precision": 6, "length": 0}},
+        {"mode": "REGIONAL_RAIL", "from": {"name": "Zürich HB", "scheduledTrack": "33"},
+         "to": {"name": "Weinfelden", "scheduledTrack": "3"},
+         "duration": 2700, "startTime": "2026-11-15T08:40:00+01:00", "endTime": "2026-11-15T09:25:00+01:00",
+         "scheduledStartTime": "2026-11-15T08:40:00+01:00", "scheduledEndTime": "2026-11-15T09:25:00+01:00",
+         "realTime": false, "scheduled": true, "legGeometry": {"points": "", "precision": 6, "length": 0},
+         "headsign": "Weinfelden", "routeShortName": "S8", "tripShortName": "18221"},
+        {"mode": "WALK", "from": {"name": "Weinfelden"}, "to": {"name": "Weinfelden"}, "duration": 240,
+         "startTime": "2026-11-15T09:25:00+01:00", "endTime": "2026-11-15T09:29:00+01:00",
+         "scheduledStartTime": "2026-11-15T09:25:00+01:00", "scheduledEndTime": "2026-11-15T09:29:00+01:00",
+         "realTime": false, "scheduled": true, "legGeometry": {"points": "", "precision": 6, "length": 0}},
+        {"mode": "REGIONAL_RAIL", "from": {"name": "Weinfelden", "scheduledTrack": "1", "track": "4"},
+         "to": {"name": "Konstanz", "scheduledTrack": "3", "alerts": [{"headerText": "Lift out of order", "descriptionText": "Use stairs"}]},
+         "duration": 2400, "startTime": "2026-11-15T09:33:00+01:00", "endTime": "2026-11-15T10:10:00+01:00",
+         "scheduledStartTime": "2026-11-15T09:30:00+01:00", "scheduledEndTime": "2026-11-15T10:07:00+01:00",
+         "realTime": true, "scheduled": true, "legGeometry": {"points": "", "precision": 6, "length": 0},
+         "headsign": "Konstanz", "routeShortName": "RE 1",
+         "alerts": [{"headerText": "Construction work near Kreuzlingen", "descriptionText": "Buses replace trains"}]}
+      ]
+    },
+    {
+      "id": "it-cancelled", "duration": 3000, "startTime": "2026-11-15T08:20:00+01:00", "endTime": "2026-11-15T09:10:00+01:00", "transfers": 0,
+      "legs": [
+        {"mode": "LONG_DISTANCE", "from": {"name": "Zürich HB"}, "to": {"name": "Konstanz"}, "duration": 3000,
+         "startTime": "2026-11-15T08:20:00+01:00", "endTime": "2026-11-15T09:10:00+01:00",
+         "scheduledStartTime": "2026-11-15T08:20:00+01:00", "scheduledEndTime": "2026-11-15T09:10:00+01:00",
+         "realTime": true, "scheduled": true, "cancelled": true, "legGeometry": {"points": "", "precision": 6, "length": 0},
+         "headsign": "Konstanz", "displayName": "IC 99"}
+      ]
+    },
+    {
+      "id": "it-walk", "duration": 90000, "startTime": "2026-11-15T08:00:00+01:00", "endTime": "2026-11-16T09:00:00+01:00", "transfers": 0,
+      "legs": [
+        {"mode": "WALK", "from": {"name": "START"}, "to": {"name": "END"}, "duration": 90000,
+         "startTime": "2026-11-15T08:00:00+01:00", "endTime": "2026-11-16T09:00:00+01:00",
+         "scheduledStartTime": "2026-11-15T08:00:00+01:00", "scheduledEndTime": "2026-11-16T09:00:00+01:00",
+         "realTime": false, "scheduled": true, "legGeometry": {"points": "", "precision": 6, "length": 0}}
+      ]
+    }
+  ]
+}

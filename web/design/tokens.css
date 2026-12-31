@@ -1,0 +1,145 @@
+/* Design tokens: colours, type, spacing and motion. Fonts are under the SIL Open Font License (fonts/LICENSE-*.txt). */
+
+/* ---------- Fonts ---------- */
+@font-face { font-family: "Sora"; src: local("Sora ExtraBold"), url("fonts/Sora-ExtraBold.otf") format("opentype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Sora"; src: local("Sora SemiBold"), url("fonts/Sora-SemiBold.otf") format("opentype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Sora"; src: local("Sora Light"), url("fonts/Sora-Light.otf") format("opentype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: local("Noto Sans Regular"), local("NotoSans-Regular"), url("fonts/NotoSans-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Noto Sans"; src: local("Noto Sans Bold"), local("NotoSans-Bold"), url("fonts/NotoSans-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Noto Serif Display"; src: local("Noto Serif Display Italic"), url("fonts/NotoSerifDisplay-Italic.ttf") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Noto Sans Mono"; src: local("Noto Sans Mono Regular"), url("fonts/NotoSansMono-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+
+:root {
+  /* ---------- Neutral ramps ---------- */
+  /* cool (default) */
+  --cool-950: #0a0b0d; --cool-900: #121418; --cool-850: #181b20; --cool-800: #20242a; --cool-700: #2c3139;
+  --cool-500: #5d6470; --cool-400: #9ba1aa; --cool-200: #d5d9df; --cool-50: #f5f5f7;
+  /* warm greys */
+  --warm-950: #0f0f0d; --warm-900: #141512; --warm-850: #1b1c18; --warm-800: #24251f; --warm-700: #33342d;
+  --warm-500: #64645c; --warm-400: #a9a8a1; --warm-200: #dcdad3; --warm-50: #f3f2ee;
+
+  /* ---------- Fixed colours ---------- */
+  --cream: #f1e6c8;        /* "on" / lit / selected (a lit lampshade). The only on/off colour. */
+  --cream-ink: #2b2717;    /* text and icons on cream */
+  --cream-line: rgba(150, 115, 45, .35);
+  --ice: #b4c8dc;          /* ice-silver: second tone of the big name, primary button, focus */
+  --ice-ink: #0a0b0d;      /* text on ice */
+  --ice-text: #c4d5e6;     /* ice as link text on dark */
+
+  /* ---------- One loud colour per app ----------
+     Exactly one per app, set on the app root. Used as a whole block, a word or a shape, on 10% of the
+     screen or less. Never as a stripe, top line, glow or gradient. Candidates (pick one, check ink contrast):
+     ice #b4c8dc (default, portfolio)  cream #f1e6c8  signal yellow #f5e400  ultramarine #2f45ff (ink #fff)
+     mint #9ed9b4 (only for a non-state block, never for "on"). Not orange on the portfolio. No purple anywhere. */
+  --loud: var(--ice);
+  --loud-ink: var(--ice-ink);
+
+  /* ---------- Semantic roles (dark default) ---------- */
+  --bg: var(--cool-950);
+  --surface: var(--cool-900);     /* solid panels, tables, sheets */
+  --surface-2: var(--cool-850);   /* insets, hover */
+  --surface-3: var(--cool-800);   /* pressed, selected row */
+  --line: rgba(245, 245, 247, .12);      /* hairlines, always 1px */
+  --line-soft: rgba(245, 245, 247, .06);
+  --text: var(--cool-50);
+  --text-2: var(--cool-400);      /* secondary, units, captions (>= 4.5:1 on surface) */
+  --text-3: var(--cool-500);      /* disabled, axis labels, large text only */
+  --focus: var(--ice);
+  /* state: text or a dot WITH a word; never a fill or a button colour */
+  --ok: #8fd3a6; --warn: #f2c46b; --danger: #ff8a7a; --info: #8ec5f0;
+
+  /* ---------- Type ---------- */
+  --font-display: "Sora", "Noto Sans", sans-serif;            /* names, headlines, clocks, big numbers */
+  --font-text: "Noto Sans", sans-serif;                       /* everything you read */
+  --font-voice: "Noto Serif Display", "Noto Serif", serif;    /* italic, one phrase per page at most */
+  --font-mono: "Noto Sans Mono", ui-monospace, monospace;     /* small meta, IDs, code, table numbers if wanted */
+  /* scale: jumps of 1.5-2x, the top two are for ONE element per screen */
+  --t-mega: clamp(64px, 12vw, 176px);    /* the one huge thing: name, clock */
+  --t-display: clamp(44px, 7vw, 96px);   /* lone number, page headline */
+  --t-title: clamp(28px, 3.4vw, 44px);   /* claim line, section title */
+  --t-head: 22px;                        /* panel heading */
+  --t-body: 16px;
+  --t-small: 13px;
+  --t-micro: 11px;                       /* mono meta only */
+  /* weights: Sora 800 (mega/display/title), 600 (headings, numbers), 300 (the clock: always thin);
+     Noto Sans 400 (body), 700 (short emphasis, buttons) */
+  --track-mega: -0.045em; --track-display: -0.035em; --track-title: -0.02em; --track-micro: 0.02em;
+  --lh-tight: 1.0; --lh-head: 1.15; --lh-body: 1.55;
+
+  /* ---------- Space (4px grid) ---------- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px; --s-24: 96px;
+  --gutter: clamp(16px, 4vw, 48px);
+
+  /* ---------- Radii (concentric: inner = outer - inset) ---------- */
+  --r-window: 28px;   /* the one glass window */
+  --r-tile: 22px;     /* tiles inside the window (28 - 6 inset) */
+  --r-inner: 14px;    /* elements inside a tile with 8px inset */
+  --r-control: 10px;  /* buttons, inputs */
+  --r-small: 6px;     /* tags in tables, code */
+  --r-pill: 999px;    /* ONLY rail, floating bar, tags, switches, round icon buttons */
+
+  /* ---------- Glass ---------- */
+  --glass-fill: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.05) 55%, rgba(255,255,255,.03)), rgba(14,18,26,.34);
+  --glass-fill-warm: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03) 55%), rgba(40,41,37,.62);
+  --glass-fill-focus: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.16) 55%, rgba(255,255,255,.12)), rgba(14,18,26,.22);
+  --glass-blur: blur(24px) saturate(170%) brightness(.9);
+  /* specular top edge + 1px rim + faint bottom edge */
+  --glass-edge: inset 0 1px 0 rgba(255,255,255,.42), inset 0 0 0 1px rgba(255,255,255,.10), inset 0 -1px 0 rgba(255,255,255,.06);
+  --glass-depth: inset 0 -24px 36px -24px rgba(0,0,0,.28), 0 24px 64px rgba(0,0,0,.36);
+  --glass-rim: linear-gradient(150deg, rgba(255,255,255,.55), rgba(255,255,255,.10) 30%, rgba(255,255,255,0) 55%, rgba(255,255,255,.18));
+  --veil: radial-gradient(ellipse 75% 70% at 0% 0%, rgba(0,0,0,.7), rgba(0,0,0,.5) 45%, rgba(0,0,0,.15) 80%, transparent), linear-gradient(rgba(0,0,0,.22), transparent 32%, transparent 55%, rgba(0,0,0,.42));
+  --scrim: rgba(5, 7, 10, .6);
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(.22, 1, .36, 1);   /* the one curve */
+  --d-press: 120ms;   /* press scale .97 */
+  --d-ui: 180ms;      /* hover, toggles, focus, switch knob */
+  --d-move: 360ms;    /* sheets, tile on/off colour, a tile growing into a view, toasts */
+  --d-value: 240ms;   /* live value cross-fade */
+  --d-scene: 2400ms;  /* backdrop time-of-day cross-fade, once per step */
+  color-scheme: dark;
+}
+
+/* Warm tone */
+.tone-warm {
+  --bg: var(--warm-900); --surface: var(--warm-850); --surface-2: var(--warm-800); --surface-3: var(--warm-700);
+  --line: rgba(255,255,255,.09); --line-soft: rgba(255,255,255,.055);
+  --text: var(--warm-50); --text-2: var(--warm-400); --text-3: var(--warm-500);
+  --glass-fill: var(--glass-fill-warm);
+}
+
+/* Light */
+.light, :root[data-theme="light"] {
+  --bg: #f5f5f3; --surface: #ffffff; --surface-2: #efefec; --surface-3: #e4e4e0;
+  --line: rgba(10,11,13,.10); --line-soft: rgba(10,11,13,.05);
+  --text: #0a0b0d; --text-2: #565c66; --text-3: #7b818b;
+  --ice: #4d6a88; --ice-ink: #ffffff; --ice-text: #3d5a78; --focus: #4d6a88;
+  --ok: #1f7a4a; --warn: #8a5a00; --danger: #b3261e; --info: #1f5f99;
+  --glass-fill: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.5)), rgba(250,249,246,.5);
+  --scrim: rgba(16,20,28,.28);
+  color-scheme: light;
+}
+
+/* ---------- Base ---------- */
+html { background: var(--bg); color: var(--text); font: 400 var(--t-body)/var(--lh-body) var(--font-text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.num, time, td.n { font-variant-numeric: tabular-nums; }
+.mega { font: 800 var(--t-mega)/.92 var(--font-display); letter-spacing: var(--track-mega); }
+.mega .tone2 { color: var(--loud); }   /* two-tone name */
+.voice { font-family: var(--font-voice); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.meta { font: 400 var(--t-micro)/1.4 var(--font-mono); letter-spacing: var(--track-micro); color: var(--text-2); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Glass recipe ---------- */
+.glass { position: relative; background: var(--glass-fill); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge), var(--glass-depth); }
+.glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; background: var(--glass-rim); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(20, 22, 26, .92); }   /* readable without blur */
+}
+.glass .glass { background: var(--surface-2); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* never glass on glass */
+
+/* ---------- Motion rules ---------- */
+/* Animate transform, opacity, background-color, box-shadow only. Never `transition: all`. No loops except a spinner while really waiting. */
+button:active { transform: scale(.97); transition: transform var(--d-press) var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

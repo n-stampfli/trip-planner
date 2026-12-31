@@ -1,0 +1,7 @@
+usage: planner check [-h] [--provider {ojp,motis,auto}]
+
+options:
+  -h, --help            show this help message and exit
+  --provider {ojp,motis,auto}
+                        ojp = Swiss OJP (default), motis = Transitous
+                        (Europe), auto = both; env PLANNER_PROVIDER

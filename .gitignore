@@ -1,0 +1,10 @@
+target/
+
+# secrets
+.env
+*.key
+
+# written while running
+.cache/
+trips/*
+!trips/example.yaml

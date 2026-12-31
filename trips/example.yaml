@@ -1,0 +1,14 @@
+# Example trip. Run:  planner run trips/example.yaml
+date: 2026-11-15
+start: { place: "Bern", depart_after: "08:00" }
+stops:
+  - place: "Zürich HB"
+    stay_min: 10          # minimum time at the stop (shopping, coffee ...)
+    walk_buffer_min: 3    # walking one way to the shop; counted twice (there and back)
+  - place: "Winterthur"
+    stay_min: 45
+    fixed_arrival: "10:30" # optional: must arrive by this time
+end: { place: "Bern", arrive_by: "18:00" }
+options:
+  min_transfer_min: 4
+  max_transfers: 3

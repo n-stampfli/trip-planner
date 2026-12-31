@@ -1,0 +1,18 @@
+usage: planner run [-h] [--provider {ojp,motis,auto}] [--json] [--ics FILE]
+                   [--non-interactive] [--no-cache] [--costs] [--stay-options]
+                   trip_file
+
+positional arguments:
+  trip_file
+
+options:
+  -h, --help            show this help message and exit
+  --provider {ojp,motis,auto}
+                        ojp = Swiss OJP (default), motis = Transitous
+                        (Europe), auto = both; env PLANNER_PROVIDER
+  --json                print JSON instead of text
+  --ics FILE            also write an .ics calendar file
+  --non-interactive     always take the best place match
+  --no-cache            do not use the saved place lookups
+  --costs               show how much each stop delays the end of the trip
+  --stay-options        show the next connections after each stop

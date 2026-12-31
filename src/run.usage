@@ -1,0 +1,3 @@
+usage: planner run [-h] [--provider {ojp,motis,auto}] [--json] [--ics FILE]
+                   [--non-interactive] [--no-cache] [--costs] [--stay-options]
+                   trip_file

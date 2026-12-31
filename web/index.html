@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="google" content="notranslate">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Trip Planner"><link rel="apple-touch-icon" href="/static/icon-256.png">
+<meta name="theme-color" content="#0a0b0d">
+<title>Trip planner</title>
+<link rel="icon" type="image/png" href="/static/icon-32.png">
+<link rel="stylesheet" href="/static/design/tokens.css">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/theme.js"></script>
+</head>
+<body data-title-key="title">
+<a class="skip" href="#trip-form" data-i18n="skip">Skip to the form</a>
+<header class="bar">
+  <h1 class="bar__name" data-i18n="title">Trip planner</h1>
+  <time class="bar__clock" id="clock">--:--</time>
+  <span class="bar__date" id="today-date"></span>
+  <span class="grow"></span>
+  <div class="langs" role="group" aria-label="Language / Sprache">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="de" aria-pressed="false">DE</button>
+  </div>
+  <details class="look" id="look">
+    <summary class="icon-btn" data-i18n-label="look" aria-label="Light or dark">
+      <svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 6.5h4.5M12 10h7M12 13.5h7M12 17h4.5"/></svg>
+    </summary>
+    <div class="look-panel">
+      <p class="look-label" data-i18n="modeLabel">Light or dark</p>
+      <div class="look-modes" id="modes" role="group"></div>
+    </div>
+  </details>
+  <button type="button" class="icon-btn" id="reloadBtn" data-i18n-label="reload" aria-label="Reload">
+    <svg class="ico" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+  </button>
+</header>
+
+<main class="app">
+  <div class="top">
+    <section class="lead" aria-live="polite" aria-label="Now">
+        <p class="lead__label" id="lead-label" data-i18n="leadNext">Next departure</p>
+        <p class="lead__value num is-waiting" id="lead-value">--:--</p>
+        <p class="lead__line" id="status-line" data-i18n="statusLoading">Loading departures…</p>
+        <p class="lead__line lead__line--2" id="lead-line2" hidden></p>
+        <p class="state" id="lead-state" hidden></p>
+        <p class="notice" id="today-notice" hidden></p>
+        <p class="lead__actions" id="today-actions" hidden><a class="btn btn--quiet" href="/result?last=1" id="today-open" data-i18n="openPlan">Open plan</a></p>
+    </section>
+    <p id="demo-banner" class="state state--warn demo" hidden><i aria-hidden="true"></i><span data-i18n="demo">Demo mode: made-up timetable, so the trains are not real.</span></p>
+  </div>
+
+  <aside class="list" aria-labelledby="board-h">
+    <div class="list__head">
+      <h2 class="list__title" id="board-h" data-i18n="boardH">Next departures</h2>
+      <span class="meta" id="board-updated"></span>
+    </div>
+    <ul class="rows" id="board" aria-labelledby="board-h">
+      <li class="row row--loading" aria-hidden="true"><span class="sk sk-a"></span><span class="sk sk-b"></span></li>
+      <li class="row row--loading" aria-hidden="true"><span class="sk sk-a"></span><span class="sk sk-b"></span></li>
+      <li class="row row--loading" aria-hidden="true"><span class="sk sk-a"></span><span class="sk sk-b"></span></li>
+    </ul>
+    <p class="list__empty" id="board-empty" data-i18n="boardEmpty" hidden>Save a trip and its next departures show up here.</p>
+    <p class="list__error" id="board-error" role="status" hidden></p>
+    <p class="list__keys meta" data-i18n="keysHint">Arrow keys move, Enter loads the trip.</p>
+  </aside>
+
+  <section class="detail" aria-labelledby="form-h">
+    <h2 class="detail__title" id="form-h" data-i18n="formH">Plan a trip</h2>
+    <form id="trip-form" class="planner" novalidate aria-labelledby="form-h">
+      <div class="field saved">
+        <label for="saved" data-i18n="savedLabel">Saved trip</label>
+        <select id="saved" class="input"><option value="" data-i18n="savedPh">Choose a saved trip…</option></select>
+      </div>
+
+      <fieldset class="step">
+        <legend class="step__title" data-i18n="start">Start</legend>
+        <div class="grid">
+          <div class="field wide"><label for="start-place" data-i18n="startLbl">From</label>
+            <input id="start-place" class="input" list="places-list" autocomplete="off" required data-i18n-ph="ph1" placeholder="e.g. Bern"></div>
+          <div class="field"><label for="date" data-i18n="date">Day</label>
+            <select id="date" class="input" required></select></div>
+          <div class="field"><label for="depart-after" data-i18n="departAfter">Leave after</label>
+            <input id="depart-after" class="input time-in num" required></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="step">
+        <legend class="step__title" data-i18n="stopsLegend">Stops</legend>
+        <p class="hint" data-i18n="stopsHint"></p>
+        <ol id="stops" class="stops"></ol>
+        <button type="button" id="add-stop" class="btn btn--quiet add-stop">
+          <svg class="ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span data-i18n="addStop">Add a stop</span>
+        </button>
+      </fieldset>
+
+      <details class="more">
+        <summary><span data-i18n="options">More options</span><svg class="ico chev" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="grid">
+          <div class="field"><label for="min-transfer" data-i18n="minTransfer">Time to change trains (min)</label><input id="min-transfer" class="input num" type="number" min="0" max="30" value="4"></div>
+          <div class="field"><label for="max-transfers" data-i18n="maxTransfers">Most changes per ride</label><input id="max-transfers" class="input num" type="number" min="0" max="8" value="3"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="optimize"> <span><span data-i18n="optimize"></span><span class="hint" data-i18n="optimizeHint"></span></span></label>
+        <label class="check"><input type="checkbox" id="costs"> <span><span data-i18n="costs"></span> <span class="muted" data-i18n="moreReq"></span><span class="hint" data-i18n="costsHint"></span></span></label>
+        <label class="check"><input type="checkbox" id="stay-opts"> <span><span data-i18n="stayOpts"></span> <span class="muted" data-i18n="moreReq"></span><span class="hint" data-i18n="stayOptsHint"></span></span></label>
+      </details>
+
+      <div id="error" class="error" role="alert" hidden></div>
+
+      <div class="actions">
+        <button type="submit" id="plan-btn" class="btn btn--primary" data-i18n="plan">Find my trip</button>
+        <span id="busy" class="busy" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="save-row">
+        <div class="field"><label for="save-name" data-i18n="saveAs">Save this trip as</label>
+          <input id="save-name" class="input" type="text" maxlength="60" autocomplete="off"></div>
+        <button type="button" id="save-btn" class="btn" data-i18n="saveBtn">Save</button>
+        <span id="save-msg" class="save-msg" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    <footer class="foot" data-i18n="footer">The timetable key stays on the server.</footer>
+  </section>
+  <datalist id="places-list"></datalist>
+</main>
+
+<dialog id="confirm" aria-labelledby="confirm-text">
+  <div class="sheet">
+    <p id="confirm-text" class="confirm-text"></p>
+    <div class="sheet__row">
+      <button type="button" class="btn" id="confirm-cancel" data-i18n="cancel">Cancel</button>
+      <button type="button" class="btn btn--primary" id="confirm-ok" data-i18n="replace">Replace</button>
+    </div>
+  </div>
+</dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/static/i18n.js"></script>
+<script src="/static/common.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

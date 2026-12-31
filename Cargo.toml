@@ -1,0 +1,22 @@
+[package]
+name = "planner"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT"
+publish = false
+
+[dependencies]
+miniz_oxide="=0.8.9"
+roxmltree="=0.20.0"
+saphyr-parser="=0.0.6"
+socket2 = "=0.6.1"
+tz-rs = "=0.7.3"
+rustls = { version = "=0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "=0.8.3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+strip = true

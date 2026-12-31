@@ -1,0 +1,10 @@
+usage: planner departures [-h] [--time HH:MM] [-n N] [--non-interactive] place
+
+positional arguments:
+  place
+
+options:
+  -h, --help         show this help message and exit
+  --time HH:MM       default: now
+  -n N
+  --non-interactive

@@ -1,0 +1,14 @@
+usage: planner [-h] {check,lookup,run,departures,list} ...
+
+Multi-stop Swiss public transport planner (OJP 2.0)
+
+positional arguments:
+  {check,lookup,run,departures,list}
+    check               test that the API key / provider works
+    lookup              search stations by name
+    run                 plan a trip from a YAML/JSON file
+    departures          departure board of a stop
+    list                list saved trip files in trips/
+
+options:
+  -h, --help            show this help message and exit
