@@ -15,7 +15,11 @@ The point is the short stop with a chosen length ("get off, shop for 10 minutes,
 - Optional second provider, [Transitous](https://transitous.org/), for places outside Switzerland.
 
 ## Install
-You need Linux, [Rust](https://rustup.rs/) 1.97 or newer, a C compiler and the time zone data (`tzdata`).
+You need Linux, [Rust](https://rustup.rs/) 1.97 or newer, a C compiler, the time zone data (`tzdata`) and, for live timetables, the root certificates (`ca-certificates`). On Debian or Ubuntu:
+
+```sh
+sudo apt install build-essential git curl tzdata ca-certificates   # curl is for installing Rust
+```
 
 ```sh
 git clone https://github.com/n-stampfli/trip-planner
@@ -27,7 +31,7 @@ cargo build --release
 ```sh
 target/release/planner web --demo
 ```
-Open http://127.0.0.1:8765. The demo timetable is invented.
+Open http://127.0.0.1:8765. The demo timetable is invented. Stop the server with Ctrl+C before you start another one on the same port.
 
 ## Use real timetables
 1. Register at https://api-manager.opentransportdata.swiss/, create an application and subscribe it to **OJP 2.0**.
